@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-plate: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-ink: #16132d;
+  --color-muted: #5b5870;
+  --color-line: #e7e5f0;
+  --color-sunny: #ffd60a;
+  --color-grape: #6d28d9;
+  --color-grape-dark: #5b21b6;
+  --color-bubblegum: #db2777;
+  --color-mint: #10b981;
+  --color-sky: #0ea5e9;
+
+  --animate-pop: pop 0.4s cubic-bezier(0.22, 1.2, 0.36, 1);
+
+  @keyframes pop {
+    0% { transform: translateY(6px) scale(0.97); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply font-display text-ink antialiased;
+  background:
+    radial-gradient(60rem 28rem at 15% -8rem, rgb(167 139 250 / 0.35), transparent 70%),
+    radial-gradient(50rem 26rem at 95% -6rem, rgb(244 114 182 / 0.3), transparent 70%),
+    radial-gradient(40rem 30rem at 50% 110%, rgb(56 189 248 / 0.18), transparent 70%),
+    #f8f7fc;
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+h1, h2 {
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-grape), var(--color-bubblegum));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(110deg, #6d28d9 0%, #a21caf 55%, #db2777 100%);
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-line bg-white/90 p-5 backdrop-blur-sm sm:p-6
+      shadow-[0_1px_2px_rgb(22_19_45/0.04),0_12px_32px_-16px_rgb(22_19_45/0.18)];
+  }
+  .btn {
+    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-6 text-base font-bold
+      transition duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.99]
+      focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300
+      disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0 disabled:shadow-none;
+  }
+  .btn-primary {
+    @apply bg-brand text-white shadow-[0_8px_20px_-8px_rgb(162_28_175/0.6)] hover:shadow-[0_12px_24px_-8px_rgb(162_28_175/0.7)];
+  }
+  .btn-sunny {
+    @apply bg-sunny text-ink shadow-[0_8px_20px_-8px_rgb(234_179_8/0.7)];
+  }
+  .btn-ghost {
+    @apply border border-line bg-white text-ink hover:bg-slate-50;
+  }
+  .field {
+    @apply min-h-14 w-full rounded-2xl border border-line bg-white px-4 text-lg font-semibold
+      shadow-[inset_0_1px_2px_rgb(22_19_45/0.05)] transition
+      focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-200;
+  }
+  .label {
+    @apply mb-2 block text-sm font-bold uppercase tracking-wider text-muted;
+  }
+}
